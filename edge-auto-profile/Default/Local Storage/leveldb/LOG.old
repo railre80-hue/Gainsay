@@ -1,0 +1,14 @@
+2026/03/10-06:44:02.370 1e80 Reusing MANIFEST C:\claude-telegram\edge-auto-profile\Default\Local Storage\leveldb/MANIFEST-000001
+2026/03/10-06:44:02.373 1e80 Recovering log #13
+2026/03/10-06:44:02.374 1e80 Reusing old log C:\claude-telegram\edge-auto-profile\Default\Local Storage\leveldb/000013.log 
+2026/03/10-06:44:27.796 3ac4 Level-0 table #17: started
+2026/03/10-06:44:27.798 3ac4 Level-0 table #17: 13300 bytes OK
+2026/03/10-06:44:27.799 3ac4 Delete type=0 #13
+2026/03/10-06:44:27.800 3ac4 Compacting 4@0 + 0@1 files
+2026/03/10-06:44:27.802 3ac4 Generated table #18@0: 41 keys, 3453 bytes
+2026/03/10-06:44:27.802 3ac4 Compacted 4@0 + 0@1 files => 3453 bytes
+2026/03/10-06:44:27.803 3ac4 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/03/10-06:44:27.803 3ac4 Delete type=2 #7
+2026/03/10-06:44:27.803 3ac4 Delete type=2 #11
+2026/03/10-06:44:27.803 3ac4 Delete type=2 #14
+2026/03/10-06:44:27.803 3ac4 Delete type=2 #17

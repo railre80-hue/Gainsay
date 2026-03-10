@@ -1,0 +1,6 @@
+2026/03/10-06:44:05.847 719c Reusing MANIFEST C:\claude-telegram\edge-auto-profile\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/03/10-06:44:05.848 719c Recovering log #247
+2026/03/10-06:44:05.848 719c Reusing old log C:\claude-telegram\edge-auto-profile\Default\EdgeCoupons/coupons_data.db/000247.log 
+2026/03/10-06:44:05.876 5484 Level-0 table #251: started
+2026/03/10-06:44:05.878 5484 Level-0 table #251: 681700 bytes OK
+2026/03/10-06:44:05.879 5484 Delete type=0 #247

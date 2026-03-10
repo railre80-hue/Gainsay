@@ -1,0 +1,15 @@
+2026/03/10-06:44:52.233 3de0 Reusing MANIFEST C:\claude-telegram\edge-auto-profile\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/03/10-06:44:52.235 3de0 Recovering log #250
+2026/03/10-06:44:52.236 3de0 Reusing old log C:\claude-telegram\edge-auto-profile\Default\EdgeCoupons/coupons_data.db/000250.log 
+2026/03/10-06:44:52.259 a24 Level-0 table #254: started
+2026/03/10-06:44:52.261 a24 Level-0 table #254: 681700 bytes OK
+2026/03/10-06:44:52.262 a24 Delete type=0 #250
+2026/03/10-06:44:52.262 a24 Compacting 4@0 + 1@1 files
+2026/03/10-06:44:52.265 a24 Generated table #255@0: 4 keys, 681773 bytes
+2026/03/10-06:44:52.265 a24 Compacted 4@0 + 1@1 files => 681773 bytes
+2026/03/10-06:44:52.265 a24 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/03/10-06:44:52.266 a24 Delete type=2 #242
+2026/03/10-06:44:52.266 a24 Delete type=2 #245
+2026/03/10-06:44:52.266 a24 Delete type=2 #248
+2026/03/10-06:44:52.266 a24 Delete type=2 #251
+2026/03/10-06:44:52.266 a24 Delete type=2 #254

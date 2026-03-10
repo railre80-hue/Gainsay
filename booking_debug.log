@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\claude-telegram\booking_app.py", line 103, in fetch_available_dates
+    page = _navigate_to_designer(page, designer_name)
+  File "C:\claude-telegram\booking_app.py", line 88, in _navigate_to_designer
+    raise Exception(f"'{designer_name}' 예약 버튼을 찾지 못했습니다")
+Exception: '지희' 예약 버튼을 찾지 못했습니다

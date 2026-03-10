@@ -1,0 +1,12 @@
+HTML 저장됨
+text=다음 달 → visible: True
+text=다음달 → visible: False
+[aria-label='다음 달'] → visible: False
+[aria-label='다음달'] → visible: False
+a:has-text('다음') → visible: True
+span:has-text('다음') → visible: True
+[class*='next'] → visible: False
+[class*='Next'] → visible: False
+[class*='btn_next'] → visible: False
+스크린샷 저장됨
+15초 후 종료...

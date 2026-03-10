@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(start:*)",
+      "WebSearch",
+      "WebFetch(domain:map.naver.com)",
+      "Bash(node:*)",
+      "Bash(pip show:*)",
+      "WebFetch(domain:api.telegram.org)",
+      "Bash(pip:*)",
+      "Bash(taskkill:*)",
+      "Bash(powershell:*)",
+      "Bash(cmd:*)",
+      "Bash(tasklist:*)",
+      "Bash(wmic process:*)",
+      "Bash(kill 1692:*)",
+      "Bash(xargs sh:*)",
+      "Bash(powershell.exe:*)",
+      "Bash(\"C:/Users/automation_user/AppData/Local/Python/pythoncore-3.14-64/python.exe\":*)",
+      "Bash(cmd.exe:*)",
+      "Bash(ls:*)",
+      "Bash(xargs -I{} taskkill //PID {} //F)",
+      "mcp__playwright__browser_take_screenshot",
+      "mcp__playwright__browser_snapshot"
+    ]
+  }
+}
