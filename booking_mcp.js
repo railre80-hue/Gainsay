@@ -136,6 +136,27 @@ async function navigateToDesigner(page, designerName) {
   } catch { await page.waitForTimeout(3000); }
 }
 
+// ── 시간 필터 ─────────────────────────────────────
+function filterTimes(times, { ampm, timeFrom, timeTo } = {}) {
+  return times.filter((t) => {
+    const h = parseInt(t.split(':')[0]);
+    if (ampm === 'am' && h >= 12) return false;
+    if (ampm === 'pm' && h < 12) return false;
+    if (timeFrom != null && h < timeFrom) return false;
+    if (timeTo != null && h > timeTo) return false;
+    return true;
+  });
+}
+
+function buildRangeDesc({ ampm, time_from, time_to }) {
+  if (time_from != null && time_to != null) return `${time_from}시~${time_to}시`;
+  if (time_from != null) return `${time_from}시 이후`;
+  if (time_to != null) return `${time_to}시 이전`;
+  if (ampm === 'am') return '오전';
+  if (ampm === 'pm') return '오후';
+  return '';
+}
+
 // ── 날짜 포맷 ─────────────────────────────────────
 function fmtDate(dateStr) {
   const d = new Date(dateStr);
@@ -160,7 +181,7 @@ function getWeekdayDate(wdName) {
 // MCP 도구 구현
 // ══════════════════════════════════════════════════
 
-async function toolCheckTimes({ designer, date, weekday, ampm }) {
+async function toolCheckTimes({ designer, date, weekday, ampm, time_from, time_to }) {
   let targetDate = date;
   if (!targetDate && weekday) targetDate = getWeekdayDate(weekday);
   if (!targetDate) return { error: 'date 또는 weekday를 입력해 주세요.' };
@@ -201,13 +222,11 @@ async function toolCheckTimes({ designer, date, weekday, ampm }) {
     await closeBrowser(handle);
   }
 
-  let filtered = times;
-  if (ampm === 'am') filtered = times.filter(t => parseInt(t) < 12);
-  if (ampm === 'pm') filtered = times.filter(t => parseInt(t) >= 12);
+  let filtered = filterTimes(times, { ampm, timeFrom: time_from, timeTo: time_to });
 
   if (!filtered.length) {
-    const label = ampm === 'am' ? '오전' : ampm === 'pm' ? '오후' : '';
-    return { available: false, message: `${designer} 원장 ${fmtDate(targetDate)} ${label} 예약 가능한 시간이 없습니다.` };
+    const rangeDesc = buildRangeDesc({ ampm, time_from, time_to });
+    return { available: false, message: `${designer} 원장 ${fmtDate(targetDate)} ${rangeDesc} 예약 가능한 시간이 없습니다.` };
   }
 
   return {
@@ -220,7 +239,7 @@ async function toolCheckTimes({ designer, date, weekday, ampm }) {
   };
 }
 
-async function toolFindEarliest({ designer, ampm }) {
+async function toolFindEarliest({ designer, ampm, time_from, time_to }) {
   const handle = await launchBrowser();
   const { page } = handle;
   const today = new Date();
@@ -281,7 +300,7 @@ async function toolFindEarliest({ designer, ampm }) {
   // 앞 3일치 시간 조회
   const results = [];
   for (const d of [...new Set(available)].sort().slice(0, 3)) {
-    const timeResult = await toolCheckTimes({ designer, date: d, ampm });
+    const timeResult = await toolCheckTimes({ designer, date: d, ampm, time_from, time_to });
     if (timeResult.available && timeResult.times?.length) {
       results.push({
         date: d,
@@ -417,6 +436,8 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
           date: { type: 'string', description: '날짜 (YYYY-MM-DD 형식). weekday와 둘 중 하나 입력' },
           weekday: { type: 'string', description: '요일 (월, 화, 수, 목, 금, 토, 일). 이번 주 해당 요일로 조회' },
           ampm: { type: 'string', enum: ['am', 'pm'], description: '오전(am) 또는 오후(pm) 필터. 생략하면 전체' },
+          time_from: { type: 'number', description: 'X시 이후 필터 (예: 14 → 14시 이후)' },
+          time_to: { type: 'number', description: 'X시 이하 필터 (예: 15 → 15시 이하)' },
         },
         required: ['designer'],
       },
@@ -429,6 +450,8 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
         properties: {
           designer: { type: 'string', description: '디자이너 이름 (혜리, 주형, 유진, 규리, 지희)', default: '지희' },
           ampm: { type: 'string', enum: ['am', 'pm'], description: '오전(am) 또는 오후(pm) 필터. 생략하면 전체' },
+          time_from: { type: 'number', description: 'X시 이후 필터 (예: 14)' },
+          time_to: { type: 'number', description: 'X시 이하 필터 (예: 15)' },
         },
         required: ['designer'],
       },
