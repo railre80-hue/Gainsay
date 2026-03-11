@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "suahada-booking": {
+      "command": "node",
+      "args": ["C:\\claude-telegram\\booking_mcp.js"],
+      "env": {}
+    }
+  }
+}
